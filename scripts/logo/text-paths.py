@@ -1,13 +1,13 @@
 # Turns the logo words into SVG paths (no font needed at runtime). Output: JSON for scripts/logo.mjs.
-#   pip install fonttools brotli && python3 scripts/logo/text-paths.py > scripts/logo/text-paths.json
-# Font: Audiowide (SIL Open Font License), the shared display font of the Sin Alma games (public/fonts).
+#   pip install fonttools && python3 scripts/logo/text-paths.py > scripts/logo/text-paths.json
+# Font: Cormorant Garamond Light (SIL Open Font License, see OFL-cormorant.txt), subset to the logo letters.
 import json, os
 from fontTools.ttLib import TTFont
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 from fontTools.pens.boundsPen import BoundsPen
 HERE = os.path.dirname(__file__)
-FONT = os.path.join(HERE, "..", "..", "public", "fonts", "sa-audiowide.woff2")
+FONT = os.path.join(HERE, "CormorantGaramond-Light-subset.ttf")
 
 def text_path(text, size, spacing=0):
     f = TTFont(FONT); gs = f.getGlyphSet(); cmap = f.getBestCmap(); upm = f['head'].unitsPerEm
@@ -22,7 +22,6 @@ def text_path(text, size, spacing=0):
     return {"d": " ".join(d), "bounds": bp.bounds, "advance": x - spacing}
 
 print(json.dumps({
-    "kink": text_path("KINK", 150, 6),
-    "rank": text_path("RANK", 92, 10),
-    "pct": text_path("%", 92),
+    "kink": text_path("KINK", 150, 42),
+    "rank": text_path("RANK", 58, 30),
 }))

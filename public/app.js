@@ -2,9 +2,9 @@
 // this file only renders state and sends player actions.
 
 // Must match src/build.ts. A different server build makes the page reload itself.
-const BUILD = "2026-12-15.1";
+const BUILD = "2026-12-15.2";
 
-import * as Fx from "/fx.js?v=2026-12-15.1";
+import * as Fx from "/fx.js?v=2026-12-15.2";
 // Sin Alma Radio lives on sinlash (one playlist for all three games).
 Fx.setRadio("https://sinlash.sinalma-official.workers.dev/audio/radio.json");
 
@@ -337,7 +337,7 @@ function renderPresentSetup() {
   };
   $app.append(h("section", { class: "screen" },
     h("div", { class: "row", style: "justify-content:space-between" }, h("span", { class: "eyebrow" }, "presentation mode"), h("button", { class: "link", onclick: () => renderHome() }, "Back")),
-    h("div", { class: "logo" }, h("h1", { class: "logo__mark" }, h("img", { src: LOGO(), alt: "Kink Rank", width: 640, height: 300 }))),
+    h("div", { class: "logo" }, h("h1", { class: "logo__mark" }, h("img", { src: LOGO(), alt: "Kink Rank", width: 640, height: 250 }))),
     h("div", { class: "card home-join" },
       h("div", { class: "row" }, tvIcon("tv--lg"), h("p", { style: "margin:0" }, "Put this screen on a TV or beamer. It doesn't play: it shows the room code, the test progress, every category and the big reveal while everyone plays on their phone. Nobody's answers ever show up here.")),
       h("button", { class: "btn", onclick: create }, "Open a new room on this screen"),
@@ -414,6 +414,7 @@ function profileList(list, { compact = false } = {}) {
 
 function renderHome() {
   $app.replaceChildren();
+  setBg(null);
   document.body.classList.add("is-home");
   const name = localStorage.getItem("krank:name") || "";
   const presetCode = (params.get("room") || "").toUpperCase();
@@ -426,7 +427,7 @@ function renderHome() {
   };
   $app.append(h("section", { class: "screen" },
     h("div", { class: "logo" },
-      h("h1", { class: "logo__mark" }, h("img", { src: LOGO(), alt: "Kink Rank", width: 640, height: 300 })),
+      h("h1", { class: "logo__mark" }, h("img", { src: LOGO(), alt: "Kink Rank", width: 640, height: 250 })),
       h("p", { class: "logo__tag" }, "Take the test. ", h("b", {}, "Guess the kinkiest.")),
       h("p", { class: "age" }, h("span", { class: "age__badge" }, "18+"), "Adult content. Results get revealed to the room, so play with people you trust."),
     ),
@@ -940,8 +941,14 @@ function keyFor(s) {
   return base + ":" + s.hostId + ":" + JSON.stringify(s.players.map((x) => [x.id, x.connected, x.score, x.sins]));
 }
 
+// Background photo: the pink suite for home, lobby and the final; the rumpled bed while testing and guessing.
+function setBg(phase) {
+  document.body.dataset.bg = !phase || phase === "lobby" || phase === "final" ? "room" : "bed";
+}
+
 function render() {
   if (!state) return;
+  setBg(state.phase);
   if (state.screen) return renderPresent();
   const key = keyFor(state);
   if (key !== screenKey) {

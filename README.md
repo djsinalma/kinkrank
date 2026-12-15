@@ -29,8 +29,9 @@ and join from the next round. If the test timer runs out, missing answers count 
   Seeded once from `src/seed.ts`. A statement has weights per category (`dominant:2, vanilla:-1`): positive = agreeing counts,
   negative = disagreeing counts. Later changes to the live database go into `contentUpdates()`.
 - **Admin** at `/admin` (password = secret `ADMIN_TOKEN`): edit statements, weights, categories, sips, timers and rounds.
-- **Art:** logo `npm run art` (`scripts/logo.mjs`, Audiowide outlines from `scripts/logo/text-paths.py`), home background `scripts/scene.mjs`
-  (red-light darkroom with a neon leaderboard).
+- **Art:** logo `npm run art` (`scripts/logo.mjs`, Cormorant Garamond Light outlines from `scripts/logo/text-paths.py`, SIL OFL).
+  Backgrounds are Canva AI photos (`public/img/room*.webp` pink suite for home/lobby/final, `public/img/bed*.webp` rumpled bed
+  while testing and guessing). Full-size sources live in the Sin Alma project files (sin-alma-store/kinkrank/).
 - **Presentation Mode:** open `/?present` or the TV chip in the lobby. Shows test progress, the category, who has guessed, the animated reveal.
 
 ## Develop

@@ -657,3 +657,18 @@ body.is-present:hover { cursor: default; }
 .pres--final .podium__name.pres__title { font-size: calc(var(--u) * 7) !important; margin: 0; }
 .pres--final .kmini .law__text { font-size: calc(var(--u) * 2.4); margin: 0; }
 .pres--final .kmini .eyebrow { font-size: calc(var(--u) * 1.3); }
+
+/* ---- Photo backgrounds (Canva AI, see README): pink suite (home, lobby, final) and the rumpled bed (test, rounds) ---- */
+.bg__grid, .bg__glow, .bg::after { display: none !important; }
+.bg__photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.8s ease; }
+.bg__room { object-position: 45% 50%; }
+.bg__bed { object-position: 50% 40%; }
+body:not([data-bg]) .bg__room, body[data-bg="room"] .bg__room, body[data-bg="bed"] .bg__bed { opacity: 1; }
+.bg__shade { position: absolute; inset: 0; background: linear-gradient(rgba(18, 18, 18, 0.55), rgba(18, 18, 18, 0.25) 40%, rgba(18, 18, 18, 0.6)); transition: background 0.8s ease; }
+body[data-bg="bed"] .bg__shade { background: linear-gradient(rgba(14, 6, 10, 0.78), rgba(14, 6, 10, 0.62) 45%, rgba(14, 6, 10, 0.82)); }
+body:not(.is-home) .card, body:not(.is-home) .hud { background: rgba(20, 12, 18, 0.82); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.ktest__card { background: linear-gradient(160deg, rgba(38, 16, 29, 0.9), rgba(21, 12, 19, 0.88) 60%, rgba(13, 13, 13, 0.88)); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.kcat { backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); background: radial-gradient(120% 140% at 50% 0%, rgba(252, 4, 140, 0.32), rgba(18, 18, 18, 0.85) 70%); }
+.buddy { background: rgba(13, 13, 13, 0.82); }
+.is-home .logo__mark { width: min(100%, 520px); filter: drop-shadow(0 2px 12px rgba(0, 0, 0, 0.8)); animation: none; }
+.hud__logo { height: 34px; }
