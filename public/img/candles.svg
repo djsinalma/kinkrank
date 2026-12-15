@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+<defs>
+  <radialGradient id="halo"><stop offset="0" stop-color="#ffd59a" stop-opacity="0.7"/><stop offset="0.25" stop-color="#ff9a5c" stop-opacity="0.28"/><stop offset="1" stop-color="#ff5a8a" stop-opacity="0"/></radialGradient>
+  <radialGradient id="flame" cx="0.5" cy="0.65" r="0.6"><stop offset="0" stop-color="#fffbe8"/><stop offset="0.5" stop-color="#ffe2a0" stop-opacity="0.9"/><stop offset="1" stop-color="#ffb060" stop-opacity="0"/></radialGradient>
+  <style>
+    .c { animation: glow ease-in-out infinite alternate; }
+    @keyframes glow { 0% { opacity: 0.55; transform: scale(0.92); } 35% { opacity: 0.9; transform: scale(1.04); } 60% { opacity: 0.7; transform: scale(0.97); } 100% { opacity: 1; transform: scale(1.06); } }
+    .f { animation: flick steps(3) infinite alternate; }
+    @keyframes flick { 0% { transform: scale(1, 1) skewX(0deg); } 50% { transform: scale(0.9, 1.12) skewX(4deg); } 100% { transform: scale(1.05, 0.92) skewX(-3deg); } }
+    @media (prefers-reduced-motion: reduce) { .c, .f { animation: none; } }
+  </style>
+</defs>
+<g style="mix-blend-mode:screen">
+<g class="c" style="transform-origin:47px 380px;animation-duration:1.30s;animation-delay:-0.93s">
+    <circle cx="47" cy="390" r="70" fill="url(#halo)"/>
+    <g class="f" style="transform-origin:47px 388px;animation-duration:0.28s;animation-delay:-0.93s">
+      <ellipse cx="47" cy="380" rx="5" ry="11" fill="url(#flame)"/>
+    </g>
+  </g>
+<g class="c" style="transform-origin:301px 450px;animation-duration:1.37s;animation-delay:-1.23s">
+    <circle cx="301" cy="462" r="84" fill="url(#halo)"/>
+    <g class="f" style="transform-origin:301px 459.6px;animation-duration:0.37s;animation-delay:-1.23s">
+      <ellipse cx="301" cy="450" rx="6" ry="13.2" fill="url(#flame)"/>
+    </g>
+  </g>
+<g class="c" style="transform-origin:357px 475px;animation-duration:2.13s;animation-delay:-1.42s">
+    <circle cx="357" cy="486" r="77" fill="url(#halo)"/>
+    <g class="f" style="transform-origin:357px 483.8px;animation-duration:0.28s;animation-delay:-1.42s">
+      <ellipse cx="357" cy="475" rx="5.5" ry="12.100000000000001" fill="url(#flame)"/>
+    </g>
+  </g>
+<g class="c" style="transform-origin:408px 498px;animation-duration:1.75s;animation-delay:-2.14s">
+    <circle cx="408" cy="508" r="70" fill="url(#halo)"/>
+    <g class="f" style="transform-origin:408px 506px;animation-duration:0.23s;animation-delay:-2.14s">
+      <ellipse cx="408" cy="498" rx="5" ry="11" fill="url(#flame)"/>
+    </g>
+  </g>
+<g class="c" style="transform-origin:752px 522px;animation-duration:1.52s;animation-delay:-1.76s">
+    <circle cx="752" cy="535" r="91" fill="url(#halo)"/>
+    <g class="f" style="transform-origin:752px 532.4px;animation-duration:0.26s;animation-delay:-1.76s">
+      <ellipse cx="752" cy="522" rx="6.5" ry="14.3" fill="url(#flame)"/>
+    </g>
+  </g>
+<g class="c" style="transform-origin:714px 572px;animation-duration:2.62s;animation-delay:-0.25s">
+    <circle cx="714" cy="583" r="77" fill="url(#halo)"/>
+    <g class="f" style="transform-origin:714px 580.8px;animation-duration:0.26s;animation-delay:-0.25s">
+      <ellipse cx="714" cy="572" rx="5.5" ry="12.100000000000001" fill="url(#flame)"/>
+    </g>
+  </g>
+<g class="c" style="transform-origin:791px 572px;animation-duration:1.65s;animation-delay:-1.78s">
+    <circle cx="791" cy="583" r="77" fill="url(#halo)"/>
+    <g class="f" style="transform-origin:791px 580.8px;animation-duration:0.34s;animation-delay:-1.78s">
+      <ellipse cx="791" cy="572" rx="5.5" ry="12.100000000000001" fill="url(#flame)"/>
+    </g>
+  </g>
+<g class="c" style="transform-origin:1304px 475px;animation-duration:2.19s;animation-delay:-0.70s">
+    <circle cx="1304" cy="487" r="84" fill="url(#halo)"/>
+    <g class="f" style="transform-origin:1304px 484.6px;animation-duration:0.29s;animation-delay:-0.70s">
+      <ellipse cx="1304" cy="475" rx="6" ry="13.2" fill="url(#flame)"/>
+    </g>
+  </g>
+<g class="c" style="transform-origin:1341px 524px;animation-duration:1.79s;animation-delay:-0.03s">
+    <circle cx="1341" cy="534" r="70" fill="url(#halo)"/>
+    <g class="f" style="transform-origin:1341px 532px;animation-duration:0.36s;animation-delay:-0.03s">
+      <ellipse cx="1341" cy="524" rx="5" ry="11" fill="url(#flame)"/>
+    </g>
+  </g>
+<g class="c" style="transform-origin:1368px 493px;animation-duration:1.61s;animation-delay:-2.14s">
+    <circle cx="1368" cy="504" r="77" fill="url(#halo)"/>
+    <g class="f" style="transform-origin:1368px 501.8px;animation-duration:0.31s;animation-delay:-2.14s">
+      <ellipse cx="1368" cy="493" rx="5.5" ry="12.100000000000001" fill="url(#flame)"/>
+    </g>
+  </g>
+<g class="c" style="transform-origin:1473px 522px;animation-duration:1.32s;animation-delay:-2.66s">
+    <circle cx="1473" cy="533" r="77" fill="url(#halo)"/>
+    <g class="f" style="transform-origin:1473px 530.8px;animation-duration:0.26s;animation-delay:-2.66s">
+      <ellipse cx="1473" cy="522" rx="5.5" ry="12.100000000000001" fill="url(#flame)"/>
+    </g>
+  </g>
+<g class="c" style="transform-origin:1518px 571px;animation-duration:2.14s;animation-delay:-1.83s">
+    <circle cx="1518" cy="581" r="70" fill="url(#halo)"/>
+    <g class="f" style="transform-origin:1518px 579px;animation-duration:0.20s;animation-delay:-1.83s">
+      <ellipse cx="1518" cy="571" rx="5" ry="11" fill="url(#flame)"/>
+    </g>
+  </g>
+<g class="c" style="transform-origin:1840px 360px;animation-duration:2.83s;animation-delay:-2.70s">
+    <circle cx="1840" cy="373" r="91" fill="url(#halo)"/>
+    <g class="f" style="transform-origin:1840px 370.4px;animation-duration:0.25s;animation-delay:-2.70s">
+      <ellipse cx="1840" cy="360" rx="6.5" ry="14.3" fill="url(#flame)"/>
+    </g>
+  </g>
+<g class="c" style="transform-origin:1866px 380px;animation-duration:1.33s;animation-delay:-2.42s">
+    <circle cx="1866" cy="391" r="77" fill="url(#halo)"/>
+    <g class="f" style="transform-origin:1866px 388.8px;animation-duration:0.34s;animation-delay:-2.42s">
+      <ellipse cx="1866" cy="380" rx="5.5" ry="12.100000000000001" fill="url(#flame)"/>
+    </g>
+  </g>
+<g class="c" style="transform-origin:1848px 630px;animation-duration:2.82s;animation-delay:-0.50s">
+    <circle cx="1848" cy="643" r="91" fill="url(#halo)"/>
+    <g class="f" style="transform-origin:1848px 640.4px;animation-duration:0.24s;animation-delay:-0.50s">
+      <ellipse cx="1848" cy="630" rx="6.5" ry="14.3" fill="url(#flame)"/>
+    </g>
+  </g>
+<g class="c" style="transform-origin:1904px 712px;animation-duration:2.58s;animation-delay:-2.20s">
+    <circle cx="1904" cy="724" r="84" fill="url(#halo)"/>
+    <g class="f" style="transform-origin:1904px 721.6px;animation-duration:0.39s;animation-delay:-2.20s">
+      <ellipse cx="1904" cy="712" rx="6" ry="13.2" fill="url(#flame)"/>
+    </g>
+  </g>
+</g>
+</svg>
