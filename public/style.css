@@ -673,3 +673,7 @@ body:not(.is-home) .card, body:not(.is-home) .hud { background: rgba(20, 12, 18,
 .is-home .logo__mark { width: min(100%, 520px); filter: drop-shadow(0 2px 12px rgba(0, 0, 0, 0.8)); animation: none; }
 .hud__logo { height: 34px; }
 .bg__candles { mix-blend-mode: screen; }
+
+/* Film-style avatar photos (2026-12-16): square renders shown as circles everywhere. */
+img[src*="/img/avatars/"] { border-radius: 50%; object-fit: cover; aspect-ratio: 1; }
+.select__opt img { border-radius: 50%; }
