@@ -53,3 +53,10 @@ Free plan is enough (SQLite Durable Objects are included).
 
 Bump `BUILD` in `src/build.ts`, `public/app.js` and the `?v=` in `public/index.html` (same value) on every
 release that changes the client or the room state. Open tabs reload themselves, old rooms reset to their lobby.
+
+## Look: Sin Alma Game Kit
+
+The shared look (buttons, glass cards, lobby, awards, radio, sounds) comes from the
+[Sin Alma Game Kit](https://github.com/djsinalma/sin-alma-game-kit), copied into `public/kit/` (see `public/kit/KIT.json`).
+Don't edit `public/kit/` here: change the kit, then run `node ../sin-alma-game-kit/scripts/sync.mjs .` in this repo.
+`public/style.css` holds only the Kink Rank skin (silver accent, serif headlines, darkroom glass) and the game's own screens.
