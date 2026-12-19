@@ -2,10 +2,11 @@
 // this file only renders state and sends player actions.
 
 // Must match src/build.ts. A different server build makes the page reload itself.
-const BUILD = "2026-12-19.1";
+const BUILD = "2026-12-19.2";
 
-import * as Fx from "/kit/fx.js?v=2026-12-19.1";
-import { h, toast, confetti, qrSvg, keepAwake, toggleFullscreen } from "/kit/kit.js?v=2026-12-19.1";
+import * as Fx from "/kit/fx.js?v=2026-12-19.2";
+import { h, toast, confetti, qrSvg, keepAwake, toggleFullscreen } from "/kit/kit.js?v=2026-12-19.2";
+import * as Stage from "/stage.js?v=2026-12-19.2";
 // Sin Radio lives on sinlash (one playlist for all three games).
 Fx.setRadio("https://sinlash.sinalma-official.workers.dev/audio/radio.json");
 
@@ -173,9 +174,11 @@ function connect() {
       clockOffset = msg.serverNow - Date.now();
       const prev = state;
       state = msg;
+      if (state.screen) stageOnState(prev, state);
       render();
       fxOnState(prev, state);
     }
+    else if (msg.t === "react") stageOnReact(msg);
     else if (msg.t === "error") {
       if (msg.code === "no_room" || msg.code === "full") { leave(); toast(msg.message, 4000); }
       else toast(msg.message);
@@ -233,6 +236,7 @@ function tick() {
     s.classList.toggle("low", n <= 10);
   });
   fxTick(Math.ceil(left / 1000));
+  if (state.screen) Stage.tense(["guess"].includes(state.phase) && left > 0 && left <= 5500);
 }
 requestAnimationFrame(tick);
 
@@ -783,6 +787,8 @@ function pReveal() {
 }
 
 function pFinal() {
+  const reel = stageReel();
+  if (reel) return reel;
   const a = awards();
   if (ui.confettiGame !== state.gameNo) { ui.confettiGame = state.gameNo; setTimeout(confetti, 200); }
   const mini = (x, title, line) => x ? h("div", { class: "card saint pres__saint kmini" }, h("div", { class: "row" },
@@ -823,7 +829,9 @@ function renderPresent() {
   const view = { lobby: pLobby, test: pTest, guess: pGuess, reveal: pReveal, final: pFinal }[state.phase];
   const el = view();
   if (samePhase) el.classList.add("no-anim");
+  if (!samePhase) stageCut(el);
   $app.replaceChildren(el);
+  el.start?.();
 }
 
 // ---- sound + haptics ---------------------------------------------------------------------
@@ -902,6 +910,8 @@ function render() {
     const view = { lobby: renderLobby, test: state.test ? renderTest : renderTested, guess: renderGuess, reveal: renderReveal, final: renderFinal }[state.phase];
     const el = view();
     if (prevPhase === newPhase) el.classList.add("no-anim");
+    // A TV is watching: phones get a reaction strip that throws emojis onto the big screen.
+    if (state.screens && state.phase !== "lobby") el.append(Stage.reactBar((e) => send({ t: "react", e })));
     $app.replaceChildren(el);
     if (prevPhase !== newPhase) window.scrollTo({ top: 0 });
   } else {
@@ -920,6 +930,7 @@ const bootCode = (params.get("room") || "").toUpperCase();
 const presentCode = (params.get("present") || "").toUpperCase().replace(/[^A-Z]/g, "");
 const saved = bootCode && loadSession(bootCode);
 Fx.mount();
+Stage.mount({ level: Fx.level });
 Fx.autoTap();
 if (presentCode.length === 4) startPresent(presentCode);
 else if (params.has("present")) renderPresentSetup();
@@ -928,3 +939,60 @@ setInterval(() => { if (ws?.readyState === 1) ws.send(JSON.stringify({ t: "ping"
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "visible" && session && wantSocket && (!ws || ws.readyState >= 2)) { retry = 0; connect(); }
 });
+
+// ---- TV stage (camera, lights, live reactions, moments of the night; see stage.js) ------
+// stageMove(), stageOnState() and STAGE_GAME are this game's part; the rest is the same in every game.
+const stagePlayer = (id) => state.players.find((p) => p.id === id);
+const stageWho = (ids, s = state) => ids.map((id) => s.players.find((p) => p.id === id)).filter(Boolean).map((p) => ({ name: p.name, avatar: p.avatar }));
+function stageCut(el) {
+  const [move, flash, mood] = stageMove();
+  Stage.mood(mood);
+  if (move && !el.classList.contains("stg-reel")) Stage.cut(el, move, { flash });
+}
+function stageNight() {
+  const key = `${STAGE_GAME}:${state.code}:${state.gameNo}`;
+  if (ui.night?.key !== key) ui.night = Stage.night(key);
+  return ui.night;
+}
+function stageOnReact(msg) {
+  if (!state?.screen) return;
+  Stage.react(stagePlayer(msg.pid), msg.e, avSrc);
+  if (state.phase !== "lobby") stageNight().react(msg.e);
+  const now = Date.now();
+  if (now - (stageOnReact.at || 0) > 220) { stageOnReact.at = now; Fx.sfx("tap"); }
+}
+// Final on the TV: first the replay of the night's best moments, then the podium.
+function stageReel() {
+  const key = `${state.code}:${state.gameNo}`;
+  if (ui.reelDone === key) return null;
+  if (ui.reel?.key === key) return ui.reel;
+  const night = stageNight();
+  const best = night.reel(3).filter((m) => m.kind !== "pending");
+  if (!best.length) { ui.reelDone = key; return null; }
+  ui.reel = Stage.reel(best, { avatarSrc: avSrc, brand: STAGE_BRAND, onDone: () => { ui.reelDone = key; ui.reel = null; screenKey = ""; render(); } });
+  ui.reel.key = key;
+  return ui.reel;
+}
+const STAGE_GAME = "kinkrank";
+const STAGE_BRAND = "kink rank · tonight";
+function stageMove() {
+  const ph = state.phase;
+  const move = { test: "whip", guess: "pan", reveal: "crash", final: "crane" }[ph];
+  const mood = ph === "lobby" ? "off" : ph === "reveal" ? "spot" : ph === "final" ? "party" : "sweep";
+  return [move, ph === "reveal" ? "pink" : null, mood];
+}
+// Every category is a moment: an undercover sinner nobody suspected beats an obvious pick.
+function stageOnState(prev, s) {
+  const r = s.round;
+  if (!r || !["guess", "reveal"].includes(s.phase)) return;
+  const id = `${s.roundNo}`;
+  const night = stageNight();
+  const eyebrow = `round ${s.roundNo} · ${cat(r.key).name}`;
+  if (s.phase === "guess") { if (prev?.phase !== "guess" || prev?.roundNo !== s.roundNo) night.moment(id, { kind: "pending", eyebrow, title: "", text: "Who in this room scored the highest?" }); return; }
+  if (prev?.phase === "reveal" && prev?.roundNo === s.roundNo) return;
+  const head = revealHead(r);
+  const votes = Object.values(r.votes || {});
+  const right = votes.filter((t) => r.top.includes(t)).length;
+  const kind = !right ? "undercover" : right === votes.length && votes.length > 1 ? "obvious" : "reveal";
+  night.moment(id, { kind, eyebrow: kind === "undercover" ? `${eyebrow} · undercover sinner` : kind === "obvious" ? `${eyebrow} · everyone knew` : eyebrow, title: head.title, text: head.sub, people: stageWho(r.top, s), drama: kind === "undercover" ? 3 : kind === "obvious" ? 2 : 1 });
+}
