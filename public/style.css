@@ -330,3 +330,6 @@ body[data-bg="bed"] .bg__shade { background: linear-gradient(rgba(14, 6, 10, 0.7
 .bg__candles { mix-blend-mode: screen; }
 
 
+
+/* Living start photo (kit/backdrop.js + scene.js) draws its own candle light, so they can be blown out. */
+.bd-live .bg__candles { display: none; }
